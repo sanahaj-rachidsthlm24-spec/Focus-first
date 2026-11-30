@@ -14,7 +14,7 @@
     --surface-hover: #eae2f4;
 
     --text: #343442;
-    --muted: #82788e;
+    --muted: #70677c;
     --heading: #65517f;
 
     --border: #ded4e9;
@@ -24,8 +24,8 @@
     --danger-light: #fce9ee;
     --success: #608b76;
 
-    --shadow: 0 4px 0 #e5ddec;
-    --soft-shadow: 0 6px 20px #65517f0b;
+    --shadow: 0 2px 0 #e5ddec;
+    --soft-shadow: 0 2px 8px #65517f0b;
 
     --radius: 8px;
     --small-radius: 5px;
@@ -66,7 +66,7 @@ html[data-theme="dark"] {
     --danger-light: #4a2d3b;
     --success: #b1d5bc;
 
-    --shadow: 0 4px 0 #191622;
+    --shadow: 0 2px 0 #191622;
     --soft-shadow: 0 6px 20px #00000018;
 
     --wall: #51455e;
@@ -1240,9 +1240,7 @@ html[data-theme="dark"] .timer-box.break-mode * {
 /* =========================================================
    6. PIXEL-ART ROOM
 
-   All furniture is drawn using CSS.
-   Hard edges, stepped shapes and block shading
-   create a retro digital appearance.
+   The room uses pixel-art backgrounds and a separate robot sprite.
    ========================================================= */
 
 .room-section {
@@ -3518,3 +3516,31 @@ html[data-theme="dark"] { color-scheme: dark; }
 #robotImage { touch-action: none; cursor: grab; }
 #robotImage.dragging { cursor: grabbing; animation: none !important; }
 .pixel-speech { pointer-events: none; }
+/* Layout and readability */
+.card, .shop-card, .outfit-card { border-radius: var(--radius); }
+.task-row, .task-item, .mood-box, .timer-box { border-radius: var(--small-radius); }
+.primary-button, .interaction-button { box-shadow: 0 2px 0 var(--strong-border); }
+.primary-button:hover:not(:disabled), .interaction-button:hover { transform: none; }
+.small-description, .field-hint, .task-meta, .timer-hint { font-size: 12px; }
+.task-title, .message-content p { font-size: 14px; }
+.pixel-speech { font-size: 12px; }
+.importance-stars { flex-wrap: wrap; }
+.importance-star.selected, .importance-star.active { color: #b67a00; background: #fff0b8; }
+
+/* Small screens and touch controls */
+@media (max-width: 700px) {
+    .nav-link, .timer-controls button, .timer-extra-controls button,
+    .interaction-button, .task-actions button { min-height: 44px; }
+    input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    select, textarea { font-size: 16px; }
+    .room-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .interaction-button { font-size: 12px; }
+    .pixel-speech { top: 4%; left: auto; right: 3%; transform: none; max-width: 55%; font-size: 11px; }
+    .timer-display { font-size: clamp(36px, 10vw, 60px); }
+    .task-actions { flex-wrap: wrap; }
+}
+@media (max-width: 360px) {
+    .shop-grid, .wardrobe-grid { grid-template-columns: 1fr; }
+    .player-card { flex-wrap: wrap; }
+    .timer-controls button { flex: 1 1 40%; }
+}
