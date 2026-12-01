@@ -4989,3 +4989,51 @@ if (document.readyState === "loading") {
 } else {
     initialize();
 }
+
+
+
+/* Whirl's automatic study dialogue */
+
+let dialogueIndex = 0;
+
+const studyDialogue = [
+    "I'm watching you :)",
+    "You're studying for yourself, not for the stars!",
+    "I'm cute, but I'm not the assignment.",
+    "Collect knowledge, not just stars!",
+    "The wardrobe can wait!",
+    "Remember why you started.",
+    "Don't forget to drink water!",
+    "Learning is the real reward!"
+];
+
+spontaneousReaction = function () {
+    if (!data.remindersEnabled ||
+        document.hidden ||
+        currentPage !== "home" ||
+        Date.now() < angryUntil) {
+        return;
+    }
+
+    if (!timer.running || timer.mode !== "focus") {
+        return;
+    }
+
+    if (Date.now() - lastStudyMessage < 15000) {
+        return;
+    }
+
+    lastStudyMessage = Date.now();
+
+    const message = studyDialogue[
+        dialogueIndex % studyDialogue.length
+    ];
+
+    dialogueIndex++;
+
+    setEmotion("happy", message, 6500, false);
+    speak(message);
+    text("whirlMessage", message);
+};
+
+setInterval(() => spontaneousReaction(), 1000);
