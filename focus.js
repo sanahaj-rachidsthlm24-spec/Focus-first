@@ -1,6 +1,5 @@
 const $ = id => document.getElementById(id);
 
-<script src="focus.js" defer></script>
 
 const $$ = selector =>
     Array.from(document.querySelectorAll(selector));
