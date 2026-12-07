@@ -124,6 +124,13 @@ function setDisabled(id, disabled) {
 }
 
 
+/* =========================================================
+   2. OUTFITS
+
+   These filenames match the user's image folders.
+   Capital letters and spaces are important.
+   ========================================================= */
+
 const shopItems = [
     {
         "id": "original",
@@ -433,6 +440,10 @@ function saveData() {
     }
 }
 
+
+/* =========================================================
+   4. WHIRL'S PERSONALITY AND EMOTIONS
+   ========================================================= */
 
 const messages = {
     shy: ["Oh! Thank you!", "Hehe..."],
@@ -945,6 +956,12 @@ function studyReminder() {
 }
 
 
+/* =========================================================
+   5. SMALL PIXEL EFFECTS
+
+   The shapes themselves are drawn by focus.css.
+   JavaScript creates and removes them.
+   ========================================================= */
 
 function createPixelEffect(type, offset = 0) {
     const room = $("studyRoom");
@@ -1062,6 +1079,12 @@ function createEmotionEffects(emotion) {
 }
 
 
+/* =========================================================
+   6. SOUND EFFECTS
+
+   Web Audio creates short sounds without external files.
+   ========================================================= */
+
 let audioContext = null;
 
 function unlockAudio() {
@@ -1137,6 +1160,9 @@ function playSound(type = "soft") {
 }
 
 
+/* =========================================================
+   7. PLAYER INFORMATION
+   ========================================================= */
 
 function updatePlayer() {
     const level = Math.floor(data.xp / 100) + 1;
@@ -1173,6 +1199,8 @@ function updatePlayer() {
 }
 
 
+/* =========================================================
+   8. TASK PRIORITIZATION
 
    The algorithm calculates a score using:
    - Importance
@@ -1180,6 +1208,7 @@ function updatePlayer() {
    - Estimated remaining study time
 
    Higher scores are displayed first.
+   ========================================================= */
 
 function getTask(id) {
     return data.tasks.find(task => task.id === id);
@@ -1481,6 +1510,10 @@ function updateRecommendation() {
     setDisabled("startRecommended", !task);
 }
 
+
+/* =========================================================
+   9. TASK MANAGEMENT
+   ========================================================= */
 
 
 function setImportance(value) {
@@ -1827,6 +1860,10 @@ function completeTask(id) {
 
     task.completed = !task.completed;
 
+    /*
+       Completing a task does not award stars.
+       Only recorded study time generates rewards.
+    */
 
     saveData();
     renderAll();
@@ -1883,6 +1920,14 @@ function deleteTask(id) {
 }
 
 
+/* =========================================================
+   10. CUSTOM STUDY PLANNER
+
+   The user enters their own study duration.
+   There is no mandatory 25-minute free-study timer.
+
+   Session splitting is optional.
+   ========================================================= */
 
 function activePlan() {
     return Boolean(
@@ -2404,6 +2449,15 @@ function renderPlan() {
 }
 
 
+/* =========================================================
+   11. TIMER
+
+   The countdown uses a real end timestamp.
+
+   This is more accurate than subtracting one second
+   every time setInterval runs, especially when
+   the browser tab is inactive.
+   ========================================================= */
 
 function stopInterval() {
     if (timer.interval !== null) {
