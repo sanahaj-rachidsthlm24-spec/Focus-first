@@ -124,13 +124,6 @@ function setDisabled(id, disabled) {
 }
 
 
-/* =========================================================
-   2. OUTFITS
-
-   These filenames match the user's image folders.
-   Capital letters and spaces are important.
-   ========================================================= */
-
 const shopItems = [
     {
         "id": "original",
